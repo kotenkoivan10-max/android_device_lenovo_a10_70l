@@ -127,7 +127,7 @@ BOARD_DISABLE_HW_ID_MATCH_CHECK := true
 SUPPRESS_MTK_AUDIO_BLOB_ERR_MSG := true
 
 # Deodex
-WITH_DEXPREOPT := false
+WITH_DEXPREOPT := true
 
 # Enable Minikin text layout engine (will be the default soon)
 USE_MINIKIN := true
