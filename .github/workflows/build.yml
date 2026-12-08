@@ -1,0 +1,69 @@
+name: Build LineageOS 17.1 for Lenovo Tab 2 A10-70L
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Maximize Build Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          df -h
+
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python-is-python3 repo
+
+      - name: Initialize LineageOS 17.1 Repo
+        run: |
+          mkdir -p ~/android/los17 && cd ~/android/los17
+          git config --global user.name "Builder"
+          git config --global user.email "builder@github.com"
+          repo init -u https://github.com/LineageOS/android.git -b lineage-17.1 --depth=1
+          repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+
+      - name: Clone Device, Vendor, Kernel & MTK Hardware
+        env:
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          cd ~/android/los17
+          git clone --depth=1 https://github.com/${GH_USER}/android_device_lenovo_a10_70l.git device/lenovo/a10_70l
+          git clone --depth=1 https://github.com/${GH_USER}/proprietary_vendor_lenovo_a10_70l.git vendor/lenovo/a10_70l
+          git clone --depth=1 https://github.com/${GH_USER}/android_kernel_lenovo_mt6752.git kernel/lenovo/mt6752
+          git clone --depth=1 https://github.com/${GH_USER}/android_hardware_lenovo_aio_otfp.git hardware/lenovo/aio_otfp
+          git clone --depth=1 https://github.com/${GH_USER}/android_hardware_interfaces_mtk.git hardware/interfaces/mtk
+
+      - name: Apply Platform Patches
+        run: |
+          cd ~/android/los17
+          PATCH_DIR=$PWD/device/lenovo/a10_70l/platform_patches
+          git -C bionic apply --whitespace=nowarn "$PATCH_DIR/bionic.patch" || true
+          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_camera.patch" || true
+          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_libaudiohal.patch" || true
+          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_libmedia.patch" || true
+          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_mediaprofile.patch" || true
+          git -C frameworks/native apply --whitespace=nowarn "$PATCH_DIR/frameworks_native_ui.patch" || true
+          git -C vendor/lineage apply --whitespace=nowarn "$PATCH_DIR/vendor_cm_kernel_mk.patch" || true
+
+      - name: Build LineageOS 17.1 (bacon)
+        run: |
+          cd ~/android/los17
+          source build/envsetup.sh
+          lunch lineage_a10_70l-userdebug
+          mka bacon -j$(nproc)
+
+      - name: Upload ROM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lineage-17.1-a10_70l-UNOFFICIAL
+          path: ~/android/los17/out/target/product/a10_70l/lineage-17.1-*.zip
+          retention-days: 7
