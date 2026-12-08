@@ -1,0 +1,6 @@
+cc_library_static {
+    name: "libcamera_parameters_mtk",
+    srcs: ["CameraParameters.cpp"],
+    include_dirs: ["frameworks/av/camera/include"],
+    cflags: ["-Wno-unused-parameter", "-Wno-error"],
+}
