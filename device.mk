@@ -112,12 +112,11 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@2.0-impl \
     android.hardware.audio.effect@2.0-impl \
     android.hardware.audio@2.0-service
-#    android.hardware.soundtrigger@2.0-impl \
-
+#    android.hardware.soundtrigger@2.0-impl 
 # RIL
 PRODUCT_PACKAGES += \
-    libccci_util \
-    # librilmtk \
+    libccci_util 
+    # librilmtk 
     # mtkrild
 
 PRODUCT_PACKAGES += \
