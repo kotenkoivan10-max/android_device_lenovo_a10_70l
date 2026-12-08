@@ -40,7 +40,6 @@ jobs:
           git clone --depth=1 https://github.com/${GH_USER}/proprietary_vendor_lenovo_a10_70l.git vendor/lenovo/a10_70l
           git clone --depth=1 https://github.com/${GH_USER}/android_kernel_lenovo_mt6752.git kernel/lenovo/mt6752
           git clone --depth=1 https://github.com/${GH_USER}/android_hardware_lenovo_aio_otfp.git hardware/lenovo/aio_otfp
-          git clone --depth=1 https://github.com/${GH_USER}/android_hardware_interfaces_mtk.git hardware/interfaces/mtk
 
       - name: Build LineageOS 17.1 (bacon)
         run: |
