@@ -42,18 +42,6 @@ jobs:
           git clone --depth=1 https://github.com/${GH_USER}/android_hardware_lenovo_aio_otfp.git hardware/lenovo/aio_otfp
           git clone --depth=1 https://github.com/${GH_USER}/android_hardware_interfaces_mtk.git hardware/interfaces/mtk
 
-      - name: Apply Platform Patches
-        run: |
-          cd ~/android/los17
-          PATCH_DIR=$PWD/device/lenovo/a10_70l/platform_patches
-          git -C bionic apply --whitespace=nowarn "$PATCH_DIR/bionic.patch" || true
-          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_camera.patch" || true
-          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_libaudiohal.patch" || true
-          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_libmedia.patch" || true
-          git -C frameworks/av apply --whitespace=nowarn "$PATCH_DIR/frameworks_av_mediaprofile.patch" || true
-          git -C frameworks/native apply --whitespace=nowarn "$PATCH_DIR/frameworks_native_ui.patch" || true
-          git -C vendor/lineage apply --whitespace=nowarn "$PATCH_DIR/vendor_cm_kernel_mk.patch" || true
-
       - name: Build LineageOS 17.1 (bacon)
         run: |
           cd ~/android/los17
