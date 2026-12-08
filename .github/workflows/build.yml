@@ -61,9 +61,10 @@ jobs:
           lunch lineage_a10_70l-userdebug
           mka bacon -j$(nproc)
 
-      - name: Upload ROM Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: lineage-17.1-a10_70l-UNOFFICIAL
-          path: ~/android/los17/out/target/product/a10_70l/lineage-17.1-*.zip
-          retention-days: 7
+      - name: Publish ROM to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ROM_ZIP=$(ls ~/android/los17/out/target/product/a10_70l/lineage-17.1-*.zip | head -n 1)
+          TAG="build-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" "$ROM_ZIP" --repo "${{ github.repository }}" --title "LineageOS 17.1 A10-70L ($TAG)" --notes "Automated test build for Lenovo Tab 2 A10-70L" 
