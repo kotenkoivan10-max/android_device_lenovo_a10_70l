@@ -266,3 +266,6 @@ $(call inherit-product-if-exists, frameworks/native/build/phone-xxhdpi-2048-hwui
 PRODUCT_CHARACTERISTICS := tablet
 PRODUCT_AAPT_CONFIG := normal large xlarge
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
+
+# Moved from BoardConfig.mk for Android 10
+PRODUCT_SHIPPING_API_LEVEL := 23
