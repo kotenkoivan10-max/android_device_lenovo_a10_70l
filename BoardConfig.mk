@@ -203,5 +203,5 @@ ALLOW_MISSING_DEPENDENCIES := true
 TARGET_KERNEL_CLANG_COMPILE := false
 
 # Explicit GCC 4.9 toolchain path for Linux 3.10.x on Android 10
-KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/$(HOST_OS)-x86/aarch64/aarch64-linux-android-4.9/bin
+KERNEL_TOOLCHAIN := ./prebuilts/gcc/$(HOST_OS)-x86/aarch64/aarch64-linux-android-4.9/bin
 KERNEL_TOOLCHAIN_PREFIX := aarch64-linux-android-
