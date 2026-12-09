@@ -49,7 +49,6 @@ TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive
 TARGET_USES_64_BIT_BINDER := true
 TARGET_IS_64_BIT :=true
@@ -202,3 +201,7 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 
 ALLOW_MISSING_DEPENDENCIES := true
 TARGET_KERNEL_CLANG_COMPILE := false
+
+# Explicit GCC 4.9 toolchain path for Linux 3.10.x on Android 10
+KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/$(HOST_OS)-x86/aarch64/aarch64-linux-android-4.9/bin
+KERNEL_TOOLCHAIN_PREFIX := aarch64-linux-android-

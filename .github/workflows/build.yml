@@ -45,6 +45,7 @@ jobs:
         run: |
           cd ~/android/los17
           source build/envsetup.sh
+          export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true
           lunch lineage_a10_70l-userdebug
           mka bacon -j$(nproc)
 
