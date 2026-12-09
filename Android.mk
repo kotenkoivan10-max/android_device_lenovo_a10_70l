@@ -21,6 +21,4 @@ ifeq ($(TARGET_DEVICE),a10_70l)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
 endif
-include hardware/mediatek/wlan/wlan/wifi_hal/Android.mk
 
-include hardware/mediatek/wlan/wlan/wpa_supplicant_8_lib/Android.mk
