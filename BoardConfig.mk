@@ -202,4 +202,6 @@ ALLOW_MISSING_DEPENDENCIES := true
 # Explicit GCC 4.9 toolchain path for Linux 3.10.x on Android 10
 
 # Prebuilt kernel
-TARGET_PREBUILT_KERNEL := device/lenovo/a10_70l/prebuilt/Image.gz-dtb
+
+# Kernel compiled directly with LineageOS built-in GCC 4.9
+TARGET_PREBUILT_KERNEL := out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
