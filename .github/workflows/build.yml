@@ -50,9 +50,9 @@ jobs:
           (
             cd kernel/lenovo/mt6752
             export CROSS_COMPILE=$PWD/../../../prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-
-            make ARCH=arm64 a10_70l_defconfig
+            env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
             sed -i 's/CONFIG_LOCALVERSION_AUTO=y/# CONFIG_LOCALVERSION_AUTO is not set/' .config
-            make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
+            env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
             DTB_FILE=$(find arch/arm64/boot -name "*.dtb" | head -n 1)
             cat arch/arm64/boot/Image.gz "$DTB_FILE" > ../../../out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
           )
@@ -62,9 +62,9 @@ jobs:
           (
             cd kernel/lenovo/mt6752
             export CROSS_COMPILE=$PWD/../../../prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-
-            make ARCH=arm64 a10_70l_defconfig
+            env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
             sed -i 's/CONFIG_LOCALVERSION_AUTO=y/# CONFIG_LOCALVERSION_AUTO is not set/' .config
-            make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
+            env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
             DTB_FILE=$(find arch/arm64/boot -name "*.dtb" | head -n 1)
             cat arch/arm64/boot/Image.gz "$DTB_FILE" > ../../../out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
           )
