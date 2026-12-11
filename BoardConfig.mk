@@ -193,16 +193,13 @@ BUILD_BROKEN_ENFORCE_SYSPROP_OWNER := true
 TARGET_USES_MKE2FS := true
 
 # Kernel build configuration for LineageOS 17.1
-TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
-TARGET_KERNEL_CONFIG := a10_70l_defconfig
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 
 ALLOW_MISSING_DEPENDENCIES := true
-TARGET_KERNEL_CLANG_COMPILE := false
 
 # Explicit GCC 4.9 toolchain path for Linux 3.10.x on Android 10
-KERNEL_TOOLCHAIN := ./prebuilts/gcc/$(HOST_OS)-x86/aarch64/aarch64-linux-android-4.9/bin
-KERNEL_TOOLCHAIN_PREFIX := aarch64-linux-android-
-BOARD_KERNEL_ADDITIONAL_FLAGS := HOSTCC=gcc HOSTCXX=g++
+
+# Prebuilt kernel
+TARGET_PREBUILT_KERNEL := device/lenovo/a10_70l/prebuilt/Image.gz-dtb
