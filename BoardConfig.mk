@@ -205,3 +205,5 @@ ALLOW_MISSING_DEPENDENCIES := true
 
 # Kernel compiled directly with LineageOS built-in GCC 4.9
 TARGET_PREBUILT_KERNEL := out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
+
+USE_XML_AUDIO_POLICY_CONF := 1
