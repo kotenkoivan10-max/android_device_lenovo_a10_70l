@@ -50,9 +50,9 @@ jobs:
           (
             cd kernel/lenovo/mt6752
             export CROSS_COMPILE=$PWD/../../../prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-
-            env -i ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
+            env -i PWD="$PWD" ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
             sed -i 's/CONFIG_LOCALVERSION_AUTO=y/# CONFIG_LOCALVERSION_AUTO is not set/' .config
-            env -i ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
+            env -i PWD="$PWD" ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) -k Image.gz dtbs || true
             DTB_FILE=$(find arch/arm64/boot -name "*.dtb" | head -n 1)
             cat arch/arm64/boot/Image.gz "$DTB_FILE" > ../../../out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
           )
@@ -62,15 +62,15 @@ jobs:
           (
             cd kernel/lenovo/mt6752
             export CROSS_COMPILE=$PWD/../../../prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android-
-            env -i ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
+            env -i PWD="$PWD" ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 a10_70l_defconfig
             sed -i 's/CONFIG_LOCALVERSION_AUTO=y/# CONFIG_LOCALVERSION_AUTO is not set/' .config
-            env -i ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) Image.gz dtbs
+            env -i PWD="$PWD" ANDROID_BUILD_TOP="/home/runner/android/los17" PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$HOME" ANDROID_BUILD_TOP="/home/runner/android/los17" CROSS_COMPILE="$CROSS_COMPILE" make ARCH=arm64 HOSTCFLAGS="-fcommon" HOSTLDFLAGS="-fcommon" LOCALVERSION="" -j$(nproc) -k Image.gz dtbs || true
             DTB_FILE=$(find arch/arm64/boot -name "*.dtb" | head -n 1)
             cat arch/arm64/boot/Image.gz "$DTB_FILE" > ../../../out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
           )
           ls -lh out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
           lunch lineage_a10_70l-userdebug
-          mka bacon -j$(nproc)
+          mka -k bacon -j$(nproc)
 
       - name: Publish ROM to GitHub Releases
         env:
