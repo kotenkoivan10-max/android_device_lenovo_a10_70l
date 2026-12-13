@@ -70,7 +70,8 @@ jobs:
           )
           ls -lh out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb || true
           lunch lineage_a10_70l-userdebug
-          set -o pipefail; mka -k bacon -j4 2>&1 | tee /tmp/rom.log | awk '/\[[ 0-9]+% [0-9]+\/[0-9]+\]/ { if (++c % 500 == 0) print; fflush() } END { print "=== BUILD FINISHED ==="; fflush() }' -j$(nproc)
+          set -o pipefail
+          mka -k bacon -j4 2>&1 | tee /tmp/rom.log | grep --line-buffered -E '\[[ 0-9]+% [0-9]+/[0-9]+\]' | awk 'NR % 500 == 1 { print; fflush() }'
 
       - name: Publish ROM to GitHub Releases
         env:
