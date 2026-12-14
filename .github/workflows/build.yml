@@ -73,7 +73,15 @@ jobs:
           ls -lh out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb || true
           lunch lineage_a10_70l-userdebug
           set -o pipefail
-          mka -k bacon -j4 2>&1 | awk '{ buf[NR % 80] = $0 } /\[[ 0-9]+% [0-9]+\/[0-9]+\]/ { if (++c % 500 == 1) { print; fflush() } } END { print "=== LAST 80 LINES ==="; for (i = NR - 79; i <= NR; i++) if (i > 0) print buf[i % 80]; fflush() }'
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/local/share/chromium /usr/local/share/powershell /usr/local/aws-cli /usr/local/google-cloud-sdk /var/cache/apt/archives/*
+          rm -rf .repo/projects .repo/project-objects /tmp/*.log
+          df -h
+          mka -k bacon -j4 2>&1 | awk '/\[[ 0-9]+% [0-9]+\/[0-9]+\]/ { if (++c % 500 == 1) { print; fflush() }; next } /FAILED:/ { err=8 } err > 0 { print; fflush(); err--; next } /error:|fatal error|No rule to make target|No space left/ { print; fflush() }'
+          BUILD_EC=$?
+          df -h
+          exit $BUILD_EC
 
       - name: Publish ROM to GitHub Releases
         env:
