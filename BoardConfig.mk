@@ -207,3 +207,6 @@ ALLOW_MISSING_DEPENDENCIES := true
 TARGET_PREBUILT_KERNEL := out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
 
 USE_XML_AUDIO_POLICY_CONF := 1
+
+TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
+TARGET_KERNEL_CONFIG := aio_otfp_m_defconfig

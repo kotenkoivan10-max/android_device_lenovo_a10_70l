@@ -2,7 +2,7 @@
   {
      "remote":       "github",
      "repository":   "danielhk/android_kernel_lenovo_aio_otfp",
-     "target_path":  "kernel/lenovo/aio_otfp",
+     "target_path":  "kernel/lenovo/mt6752",
      "revision":     "lineage-15.0"
   },
   {
