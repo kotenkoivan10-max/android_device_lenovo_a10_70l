@@ -21,7 +21,7 @@ allow mtkrild kernel:system module_request;
 #unix_socket_connect(mtkrild, property, init) #@daniel, use set_prop()
 set_prop(mtkrild, init)
 allow mtkrild self:capability { setuid net_admin net_raw };
-allow mtkrild alarm_device:chr_file rw_file_perms;
+# allow mtkrild alarm_device:chr_file rw_file_perms;
 allow mtkrild cgroup:dir create_dir_perms;
 allow mtkrild radio_device:chr_file rw_file_perms;
 allow mtkrild radio_device:blk_file r_file_perms;
