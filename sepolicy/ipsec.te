@@ -34,7 +34,7 @@ allow ipsec port:udp_socket name_bind;
 
 # Purpose :  Query DNS address
 allow ipsec netd:unix_stream_socket connectto;
-allow ipsec dnsproxyd_socket:sock_file write;
+# allow ipsec dnsproxyd_socket:sock_file write;
 
 # Purpose :   access property socket 
 allow ipsec init:unix_stream_socket connectto;

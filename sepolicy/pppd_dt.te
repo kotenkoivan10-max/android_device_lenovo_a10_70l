@@ -25,7 +25,7 @@ type pppd_dt ,domain;
 init_daemon_domain(pppd_dt)
 allow pppd_dt self:capability { setgid setuid net_admin };
 allow pppd_dt property_socket:sock_file write;
-allow pppd_dt dnsproxyd_socket:sock_file write;
+# allow pppd_dt dnsproxyd_socket:sock_file write;
 allow pppd_dt init:unix_stream_socket connectto;
 allow pppd_dt self:udp_socket { ioctl create };
 allow pppd_dt netd:unix_stream_socket connectto;

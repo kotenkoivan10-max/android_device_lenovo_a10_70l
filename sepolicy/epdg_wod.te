@@ -40,7 +40,7 @@ allow epdg_wod property_socket:sock_file write;
 allow epdg_wod persist_wod_prop:property_service set;
 
 # Purpose :  Query ePDG IP address
-allow epdg_wod dnsproxyd_socket:sock_file write;
+# allow epdg_wod dnsproxyd_socket:sock_file write;
 allow epdg_wod netd:unix_stream_socket connectto;
 
 # Purpose :  removal old charon/starter PID file

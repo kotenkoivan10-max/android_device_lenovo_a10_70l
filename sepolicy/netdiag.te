@@ -53,7 +53,7 @@ allow netdiag system_file:file execute_no_trans;
 #allow netdiag aee_exec:file { read getattr open execute execute_no_trans };
 
 #ping
-allow netdiag dnsproxyd_socket:sock_file write;
+# allow netdiag dnsproxyd_socket:sock_file write;
 allow netdiag fwmarkd_socket:sock_file write;
 allow netdiag netd:unix_stream_socket connectto;
 

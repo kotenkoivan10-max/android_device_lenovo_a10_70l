@@ -9,11 +9,11 @@ allow radio dm_agent_binder:binder call;
 allow radio rild2_socket:sock_file write;
 allow radio rild3_socket:sock_file write;
 allow radio rild4_socket:sock_file write;
-allow radio rild_via_socket:sock_file write;
-allow radio rild_md2_socket:sock_file write;
-allow radio rild_mal_socket:sock_file write;
+# allow radio rild_via_socket:sock_file write;
+# allow radio rild_md2_socket:sock_file write;
+# allow radio rild_mal_socket:sock_file write;
 allow radio rild_mal_at_socket:sock_file write;
-allow radio rild_mal_md2_socket:sock_file write;
+# allow radio rild_mal_md2_socket:sock_file write;
 allow radio rild_mal_at_md2_socket:sock_file write;
 allow radio sdcard_internal:dir { write create add_name };
 allow radio sdcard_internal:file { read write getattr open create };
@@ -70,7 +70,7 @@ unix_socket_connect(radio, volte_imsa1, volte_imcb)
 # Date : 2014/10/16
 # Operation : IT
 # Purpose : for TTLIA apk connect to rild_atci by mtkrild process
-allow radio rild_atci_socket:sock_file write;
+# allow radio rild_atci_socket:sock_file write;
 
 # Date : 2014/10/17
 # Operation : IT
@@ -158,7 +158,7 @@ allow radio vtservice_service:service_manager find;
 allow vtservice self:capability dac_override;
 allow vtservice soc_vt_svc_socket:sock_file write;
 allow vtservice soc_vt_tcv_socket:sock_file write;
-allow vtservice rild_oem_socket:sock_file write;
+# allow vtservice rild_oem_socket:sock_file write;
 allow vtservice platform_app:binder call;
 allow vtservice system_server:binder call;
 allow vtservice fuse:dir write;
