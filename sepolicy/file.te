@@ -30,7 +30,7 @@ type rild4_socket, file_type;
 # type rild_mal_at_socket, file_type;
 # type rild_mal_md2_socket, file_type;
 # type rild_mal_at_md2_socket, file_type;
-# type rild_ims_socket, file_type;
+type rild_ims_socket, file_type;
 # type rild_imsm_socket, file_type;
 # type rild_oem_socket, file_type;
 # type rild_mtk_ut_socket, file_type;
