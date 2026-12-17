@@ -183,7 +183,7 @@ TARGET_SPECIFIC_HEADER_PATH := $(LOCAL_PATH)/include
 TARGET_NEEDS_PLATFORM_TEXT_RELOCATIONS := true
 
 # Hardware SEPolicy
-BOARD_SEPOLICY_DIRS += \
+# BOARD_SEPOLICY_DIRS += \
     device/lenovo/a10_70l/sepolicy
 
 # Android 10 (Soong / Build system compatibility)
