@@ -223,7 +223,6 @@ type subtitle_data_file, file_type,data_file_type;
 
 type gsm0710muxdmd2_exec, exec_type, file_type;
 
-type 3gddaemon_exec, exec_type, file_type;
 
 type clatd_exec, exec_type, file_type;
 
