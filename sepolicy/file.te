@@ -222,3 +222,15 @@ type md_monitor_data_file, file_type, data_file_type;
 type subtitle_data_file, file_type,data_file_type;
 
 type gsm0710muxdmd2_exec, exec_type, file_type;
+
+type 3gddaemon_exec, exec_type, file_type;
+
+type clatd_exec, exec_type, file_type;
+
+type hostapd_exec, exec_type, file_type;
+
+type runas_exec, exec_type, file_type;
+
+type sdcardd_exec, exec_type, file_type;
+
+type server_exec, exec_type, file_type;
