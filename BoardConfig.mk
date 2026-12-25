@@ -212,3 +212,6 @@ TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
 TARGET_KERNEL_CONFIG := aio_otfp_m_defconfig
 SELINUX_IGNORE_NEVERALLOWS := true
 TARGET_FORCE_PREBUILT_KERNEL := true
+
+# Do not build or overwrite TWRP recovery (USB data lines broken)
+TARGET_NO_RECOVERY := true
