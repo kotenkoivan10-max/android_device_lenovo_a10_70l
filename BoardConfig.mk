@@ -215,3 +215,6 @@ TARGET_FORCE_PREBUILT_KERNEL := true
 
 # Do not build or overwrite TWRP recovery (USB data lines broken)
 TARGET_NO_RECOVERY := true
+
+# Fix ext4 Out of inodes error during system.img creation
+BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := 16384
