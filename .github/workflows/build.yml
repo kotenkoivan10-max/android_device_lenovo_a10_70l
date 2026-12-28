@@ -80,7 +80,7 @@ jobs:
           sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           set +e
           set -o pipefail
-          JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false timeout -s INT 230m make bacon -j3 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } } /FAILED:/ { err=12 } err > 0 { print $0; fflush(); err--; next } /error:|fatal error|No rule to make target|No space left|Killed/ { print $0; fflush() }'
+          JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false timeout -s INT 230m bash -c "source build/envsetup.sh && mka bacon -j3" 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } } /FAILED:/ { err=12 } err > 0 { print $0; fflush(); err--; next } /error:|fatal error|No rule to make target|No space left|Killed/ { print $0; fflush() }'
           BUILD_EC=$?
           echo "Stage1 exit code: $BUILD_EC"
           sudo swapoff /swapfile && sudo rm -f /swapfile && df -h /
