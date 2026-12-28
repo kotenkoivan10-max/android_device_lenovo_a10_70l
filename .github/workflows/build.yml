@@ -79,7 +79,7 @@ jobs:
           rm -rf .repo prebuilts/android-emulator && find prebuilts -maxdepth 3 \( -iname "*darwin*" -o -iname "*windows*" \) -exec rm -rf {} + && df -h /
           sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           set +e
-          JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka bacon -j4 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } if (p>=90) { system("pkill -9 -f ninja"); exit 0 } } /FAILED:|error:/ { print $0; fflush() }'
+          JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka bacon -j4 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } split($0, a, "/"); gsub(/\].*/, "", a[2]); if (p>=92 && a[2]+0 > 50000) { system("pkill -9 -f ninja"); exit 0 } } /FAILED:|error:/ { print $0; fflush() }'
           set -e
           sudo swapoff /swapfile && sudo rm -f /swapfile && df -h /
           JAVA_TOOL_OPTIONS="-Xmx5g" WITH_DEXPREOPT=false mka bacon -j2 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } } /FAILED:|error:/ { print $0; fflush() }'
