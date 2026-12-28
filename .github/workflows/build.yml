@@ -76,18 +76,13 @@ jobs:
           sudo swapoff -a || true
           sudo rm -f /swapfile /mnt/swapfile || true
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/local/share/chromium /usr/local/share/powershell /usr/local/aws-cli /usr/local/google-cloud-sdk /var/cache/apt/archives/*
-          rm -rf .repo/projects .repo/project-objects /tmp/*.log
-          df -h
-          sed -i 's|-C \$(KERNEL_SRC)|-C kernel/lenovo/mt6752|g; s|-C  |-C kernel/lenovo/mt6752 |g' vendor/lineage/build/soong/Android.bp
-          if [ ! -f prebuilts/build-tools/linux-x86/bin/make.real ]; then mv prebuilts/build-tools/linux-x86/bin/make prebuilts/build-tools/linux-x86/bin/make.real && printf '#!/usr/bin/env python3\nimport os, sys\nargs = sys.argv[1:]\nfixed = []\ni = 0\nwhile i < len(args):\n    if args[i] == "-C" and i + 1 < len(args) and (args[i+1] == "" or args[i+1].startswith("O=")):\n        fixed.extend(["-C", "kernel/lenovo/mt6752"])\n        i += (2 if args[i+1] == "" else 1)\n    else:\n        fixed.append(args[i])\n        i += 1\nos.execv("/home/runner/android/los17/prebuilts/build-tools/linux-x86/bin/make.real", [sys.argv[0]] + fixed)\n' > prebuilts/build-tools/linux-x86/bin/make && chmod +x prebuilts/build-tools/linux-x86/bin/make; fi
-          python3 -c "p='kernel/lenovo/mt6752/include/uapi/asm-generic/fcntl.h'; s=open(p).read(); add='\n#ifndef __O_TMPFILE\n#define __O_TMPFILE 020000000\n#endif\n#ifndef O_TMPFILE\n#define O_TMPFILE (__O_TMPFILE | O_DIRECTORY)\n#endif\n'; open(p,'w').write(s+add) if 'O_TMPFILE' not in s else None"
-          python3 -c "p='kernel/lenovo/mt6752/arch/arm64/include/uapi/asm/sigcontext.h'; s=open(p).read(); hdr='#if !defined(__aarch64__) && !defined(_MT6752_U128_GUARD)\n#define _MT6752_U128_GUARD\ntypedef struct __mt6752_u128 { unsigned long long lo, hi; } __uint128_t;\n#endif\n'; open(p,'w').write(hdr+s) if 'typedef struct { unsigned long long lo, hi; } __uint128_t' not in s else None"
-          curl -fL "https://raw.githubusercontent.com/LineageOS/android_external_chromium-webview/c7ee4db409335ac6227e6507869c0a1739ab281a/prebuilt/arm64/webview.apk" -o external/chromium-webview/prebuilt/arm64/webview.apk && unzip -tq external/chromium-webview/prebuilt/arm64/webview.apk && printf "LOCAL_PATH := \$(call my-dir)\ninclude \$(CLEAR_VARS)\nLOCAL_MODULE := webview\nLOCAL_MODULE_CLASS := APPS\nLOCAL_MODULE_TAGS := optional\nLOCAL_BUILT_MODULE_STEM := package.apk\nLOCAL_MODULE_SUFFIX := \$(COMMON_ANDROID_PACKAGE_SUFFIX)\nLOCAL_CERTIFICATE := PRESIGNED\nLOCAL_OVERRIDES_PACKAGES := BrowserWebView\nLOCAL_REQUIRED_MODULES := libwebviewchromium_loader libwebviewchromium_plat_support\nLOCAL_MULTILIB := 64\nLOCAL_SRC_FILES_arm64 := prebuilt/arm64/webview.apk\ninclude \$(BUILD_PREBUILT)\n" > external/chromium-webview/Android.mk
-          python3 -c 'f="build/make/tools/releasetools/common.py"; t=open(f).read(); open(f,"w").write(t.replace("logger.warning(\"Failed to read %s\", prop_file)", "logger.warning(\"Failed to read %s\", prop_file); return {}"))' && sudo mkdir -p /mnt/tmp && sudo chown -R $USER:$USER /mnt/tmp && export TMPDIR=/mnt/tmp && rm -rf .repo prebuilts/android-emulator && find prebuilts -maxdepth 3 \( -iname "*darwin*" -o -iname "*windows*" \) -exec rm -rf {} + && df -h / /mnt && free -h && (set -o pipefail; (JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka libc libart -j4 && JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka systemimage -j3 && JAVA_TOOL_OPTIONS="-Xmx5g" WITH_DEXPREOPT=false mka bacon -j2) 2>&1 | awk 'match($0, /^\[ *([0-9]+%)/, m) { if (m[1] != prev) { prev = m[1]; print; fflush() } next } { print; fflush() }') 2>&1 | awk 'match($0, /\[[[:space:]]*([0-9]+)% [0-9]+\/[0-9]+\]/, m) { if (m[1] != last_p) { last_p = m[1]; print; fflush() }; next } /FAILED:/ { err=8 } err > 0 { print; fflush(); err--; next } /error:|fatal error|No rule to make target|No space left/ { print; fflush() }'
-          BUILD_EC=$?
-          df -h
-          exit $BUILD_EC
-
+          rm -rf .repo prebuilts/android-emulator && find prebuilts -maxdepth 3 \( -iname "*darwin*" -o -iname "*windows*" \) -exec rm -rf {} + && df -h /
+          sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          set +e
+          JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka bacon -j4 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } if (p>=90) { system("pkill -9 -f ninja"); exit 0 } } /FAILED:|error:/ { print $0; fflush() }'
+          set -e
+          sudo swapoff /swapfile && sudo rm -f /swapfile && df -h /
+          JAVA_TOOL_OPTIONS="-Xmx5g" WITH_DEXPREOPT=false mka bacon -j2 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } } /FAILED:|error:/ { print $0; fflush() }'
       - name: Publish ROM to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
