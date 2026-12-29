@@ -204,12 +204,12 @@ ALLOW_MISSING_DEPENDENCIES := true
 # Prebuilt kernel
 
 # Kernel compiled directly with LineageOS built-in GCC 4.9
-TARGET_PREBUILT_KERNEL := out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
+# TARGET_PREBUILT_KERNEL := out/target/product/a10_70l/prebuilt_kernel/Image.gz-dtb
 
 USE_XML_AUDIO_POLICY_CONF := 1
 
-TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
-TARGET_KERNEL_CONFIG := aio_otfp_m_defconfig
+# TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
+# TARGET_KERNEL_CONFIG := aio_otfp_m_defconfig
 SELINUX_IGNORE_NEVERALLOWS := true
 TARGET_FORCE_PREBUILT_KERNEL := true
 
