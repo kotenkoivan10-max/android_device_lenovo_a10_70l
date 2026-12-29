@@ -208,7 +208,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 
 USE_XML_AUDIO_POLICY_CONF := 1
 
-TARGET_NO_KERNEL := true
+TARGET_KERNEL_HEADERS := device/lenovo/a10_70l/kernel-headers
 # TARGET_KERNEL_SOURCE := kernel/lenovo/mt6752
 # TARGET_KERNEL_CONFIG := aio_otfp_m_defconfig
 SELINUX_IGNORE_NEVERALLOWS := true
