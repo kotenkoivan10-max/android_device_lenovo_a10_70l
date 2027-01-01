@@ -217,3 +217,5 @@ TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_NO_RECOVERY := true
 
 # Fix ext4 Out of inodes error during system.img creation
+
+TARGET_KERNEL_SOURCE := device/lenovo/a10_70l/kernel-headers

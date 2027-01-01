@@ -76,7 +76,7 @@ jobs:
           sudo swapoff -a || true
           sudo rm -f /swapfile /mnt/swapfile || true
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/local/share/chromium /usr/local/share/powershell /usr/local/aws-cli /usr/local/google-cloud-sdk /var/cache/apt/archives/*
-          sed -i 's|"-C",|"-C", "device/lenovo/a10_70l/kernel-headers",|g' vendor/lineage/build/soong/generator/*.go && rm -rf .repo prebuilts/clang/host/darwin-x86 prebuilts/gcc/darwin-x86 && df -h /
+          sed -i 's|headers_install|"/bin/true"|g' vendor/lineage/build/soong/generator/*.go || true && rm -rf .repo prebuilts/clang/host/darwin-x86 prebuilts/gcc/darwin-x86 && df -h /
           set -e
           set -o pipefail
           JAVA_TOOL_OPTIONS="-Xmx3g" WITH_DEXPREOPT=false mka target-files-package -j3 2>&1 | awk '/^\[[ 0-9]{3}%/ { p=substr($0,2,3)+0; if (p!=last) { print $0; fflush(); last=p } } /FAILED:/ { err=12 } err > 0 { print $0; fflush(); err--; next } /error:|fatal error|No rule to make target|No space left|Killed/ { print $0; fflush() }'
